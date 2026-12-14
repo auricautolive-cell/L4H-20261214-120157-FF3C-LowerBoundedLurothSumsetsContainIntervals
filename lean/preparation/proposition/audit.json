@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k=2 在等号处满足前提并要求区间见证。Lean 的 k=0、1 使蕴含前件为假，整数负阈值也在原文范围外。第 8 页给出 k=2 的取值集 (0,1]，由两项点态相加得到 (0,2]。在 k=3，两项之和至多 4/5，因此 (0,2) 中的 1 展示了最小阈值的见证无法直接用于下一阈值。 https://arxiv.org/pdf/2506.12513v2#page=8",
+      "clause": "threshold",
+      "conclusion": "原文若对每个合规阈值给出正长区间，便可对每个有 2 ≤ k 的 Lean k 取该区间内两点作端点。反向，将任一原文 k 送入 Lean 全称命题，用所得 Ioo a b 作为正长区间，因 a < b 给出 b−a>0。所需见证随 k 取值，因此单个阈值的实例只解决它自己的结论。",
+      "definitions": "原文第 4 页用“不等于一的正整数”说明 ℕ ∖ {1}，第 10 页用同一记号量化 k。每个这样的 k 是唯一的 Lean 自然数且满足 2 ≤ k，反向每个满足该下界的 Lean 自然数也表示一个原文允许的正整数。冻结题面的整数下界给出同一范围。",
+      "dependencies": "依赖自然数的通常序及其传递性来换算阈值并化简合取。若 2≤k≤ℓ，任一 ℓ 合规流同时是 k 合规流，故 lowerLurothSet ℓ ⊆ lowerLurothSet k，且两项和集也按此方向包含。由较严阈值的区间可得较松阈值的区间，这条包含只支持该方向，故猜想仍逐个量化全部 k。",
+      "hypotheses": "对固定的 Lean 自然数 k，2 ≤ k 是实例唯一的外层前提。若给定原文阈值，正整数且 k ≠ 1 推出 2 ≤ k。若给定 Lean 的 2 ≤ k，则 k 正且大于 1。第 11 行对各位要求 2 ≤ d n ∧ k ≤ d n，传递性给出 2 ≤ k ≤ d n，因此该合取在合规阈值下等价于每位满足 k ≤ d n。",
+      "nonvacuity": "k=2 和 k=3 都实际满足 2 ≤ k。常值二流的和值为 1，常值三流的和值为 2/5，因此两个阈值的和集分别含 2 与 4/5。在 k=2，任给 0<z<2，用两个 z/2 得到整个开区间的见证。在 k=3，常值流给出的单个和展示成员条件可满足，区间条件仍量化其内部的每一点。",
+      "quantifiers": "Target 第 15 至 16 行先对任意 k : ℕ 作全称量化，再在 2 ≤ k 的前提下取 ∃ a b : ℝ。端点的存在量词在阈值之后。固定了 k 及端点后，子集关系才对所有区间点逐点要求同一阈值下的两项分解。",
+      "scope_and_credit": "冻结 README 第 5 行开头逐字对应 Target 第 15 行。第 4 页支持正整数约定，第 10 页猜想 2.12 明写 “For any k ∈ ℕ ∖ {1}”。阈值范围、相同阈值的两个操作数及逐阈值结论均归于 Maiken Gravgaard 和 Ying Wai Lee。第 8 页的最小阈值等式用于边界核对。 https://arxiv.org/pdf/2506.12513v2#page=4 https://arxiv.org/pdf/2506.12513v2#page=8 https://arxiv.org/pdf/2506.12513v2#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n=0，Finset.range 0 为空，空积为 1，首项为 1/d(0)，等同原文 1/D₁。n=1 时仅有前置下标 0，第二项为 1/(d(1)·d(0)(d(0)−1))。数字恰等于二时该前置因子为二，故最小合规数字也无分母退化。",
+      "clause": "expansion",
+      "conclusion": "按重索引，Lean 第 n 项等于论文第 n+1 项。对每个 N，Lean 索引 0≤n<N 的前缀和等于原文 1≤m≤N 的前缀和。若有限索引集包含 0≤n<N 的整个前缀，它与该前缀的和至多相差几何尾界 2^(−N)。故前缀极限也是 HasSum 的有限子集极限。反向每个有限索引集都包含于某个前缀，沿前缀取极限便恢复普通级数值。",
+      "definitions": "给原文一基流 D，设 d(n)=Dₙ₊₁。lurothTerm d n 的分母为当前数字 d(n) 乘以前 n 个 d(j)(d(j)−1)，各自然数先转 ℝ 再算减法、乘法与除法。把乘积的索引 j 换成 i−1，分母即为 Dₙ₊₁·∏₁≤i≤n Dᵢ(Dᵢ−1)。",
+      "dependencies": "点对点等式依赖 Finset.range 的索引范围、实数强制转换及空积约定。由逐项相等得到同一 HasSum 值还依赖实数完备性、绝对收敛及自然数的有限前缀包含任意给定有限索引集。HasSum 位于 digit-set 锚点，负责把此单项定义接入集合条件。",
+      "hypotheses": "lurothTerm 接受任意自然数流，猜想中使用它的第 11 行明确要求全部 d(n)≥2 且 d(n)≥k。于是当前因子及每个前置因子均为正，d(j)−1≥1，分母严格大于零。原文的数字字母表给出同样的正性，且 k≥2 时逐位 k 下界已足以保证它。",
+      "nonvacuity": "对任一合规流，当前因子 d(n)≥2，每个前置因子 d(j)(d(j)−1)≥2，故 0<lurothTerm d n≤2^(−n−1)。右侧从 n=0 求和为 1，比较判别保证每条合规流有绝对和值。d(n)=2 时逐项取等且和为 1，展示该估计在边界处可以达到。",
+      "quantifiers": "对每个零基 n ∈ ℕ，有限积对全部 j∈Finset.range n 取因子，也就是 0≤j<n。原文取当前项 m≥1 和全部 1≤i<m，以 m=n+1、i=j+1 双向换算。因此每个有限前缀的项及其顺序都被保留。",
+      "scope_and_credit": "冻结 README 第 13 行第二句至第 18 行首句逐字命中公式及空积说明，Target 第 6 至 7 行命中单项定义。Gravgaard 与 Lee 在第 1.2 节第 4 页给出完整级数并展列前三项，直接支持首项、前置因子和一基索引。取值的 HasSum 由 digit-set 条款补齐。 https://arxiv.org/pdf/2506.12513v2#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "数字恰为 k 可以出现，每条流的首项为正，所以 0 不属于取值集。有限标签的边界可在 k=3 检验。若首位为 3，正尾和使值严格大于 1/3。若首位至少为 4，尾流的和值至多 2/5，按首位拆项后总值至多 1/4+(2/5)/12=17/60<1/3。故有限首项 1/3 在这一阈值下并无合规无穷表示，符合第 8 页的约定。 https://arxiv.org/pdf/2506.12513v2#page=8",
+      "clause": "digit-set",
+      "conclusion": "若 x 属于原文集合，取其无穷数字流并把下标减一，逐项对应与绝对收敛给出 Lean 的 HasSum 见证。若 x 满足 Lean 成员条件，把流加一重索引，所有位落在作者的字母表中且原级数和为 x，故 x 属于 L≥k。由此在每个合规阈值上得到集合相等。",
+      "definitions": "原文第 5 至 6 页把 L_A 定义为逐位取自 A 的吕罗特展开值，并令 L≥k=L_{ {k,k+1,…} }。Lean 用 HasSum 指定每条流的实际实数值，集合包含所有具备这种见证的 x。逐位自然数下界 k≤d(n) 在 k≥2 时等价于一基数字属于该字母表。",
+      "dependencies": "集合对应依赖 expansion 条款的重索引、项公式及几何控制和实数 HasSum 的值唯一性。上界来自 d(n)≥k 逐因子比较及几何级数求和。对 k=2，论文第 4 页每个 x∈(0,1] 有无穷展开的陈述给出反向覆盖，配合正性和 M₂=1 得到第 8 页的等式。 https://arxiv.org/pdf/2506.12513v2#page=4 https://arxiv.org/pdf/2506.12513v2#page=8",
+      "hypotheses": "成员的条件同时约束一条无穷流的所有位置及其级数和值。2≤k 时，任一原文字母表内的数字满足 Lean 的两条不等式。反向从 Lean 的 k≤d n 即得原文下界，HasSum 的极限值使成员 x 恰好等于该流的展开值。逐位限制在每个位置生效，有限前缀只能提供其中一部分条件。",
+      "nonvacuity": "对任意 k≥2，常值流 d(n)=k 的首项为 1/k、公比为 q=1/(k(k−1))，故和值 Mₖ=(k−1)/(k(k−1)−1)>0。一般流的各项至多 (1/k)q^n，故 Mₖ 是集合的可达上界。常值 m≥k 的和值 Mₘ 趋于 0，说明 0 是下确界而每条流的正首项将其排除。",
+      "quantifiers": "固定 k≥2 与 x∈ℝ 后，x∈lowerLurothSet k 要求存在一条 d : ℕ → ℕ，使对每个 n 同时有 2 ≤ d n 与 k ≤ d n，并有 HasSum (lurothTerm d) x。原文同样先取一条完整数字流，再要求所有位置均在字母表 {k,k+1,…}。",
+      "scope_and_credit": "冻结 README 第 13 行首句及 Target 第 10 至 11 行逐字命中。Gravgaard 与 Lee 第 1.2 节第 5 至 6 页给出 L_A 和下界字母表，第 8 页明确下界集合采用无穷展开。因阈值及集合相同，作者对该集合的边界说明也适用于 Lean 定义。 https://arxiv.org/pdf/2506.12513v2#page=5 https://arxiv.org/pdf/2506.12513v2#page=6 https://arxiv.org/pdf/2506.12513v2#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 k=2，两个加数均在 (0,1]，其和必在 (0,2]。对任意 0<z≤2，取 x=y=z/2 即得逆包含，所以 0 被排除而 2 可由 1+1 达到。在 k=3，每个加数≤2/5，故所有和≤4/5，且常值三的流使上界可达。 https://arxiv.org/pdf/2506.12513v2#page=8",
+      "clause": "sumset",
+      "conclusion": "从原文 x,y∈L≥k 及 x+y=z，分别用 digit-set 的等价得到两个 Lean 成员，再以同一等式引入点态和成员。反向从 Lean 和集的成员见证取出 x,y，转回原文集合即可。这给出整个和集的相等，因而保留作为区间包含的右端集合。",
+      "definitions": "Target 第 3 行打开 Pointwise，第 16 行在两个 Set ℝ 之间使用加法。按点态加法的成员定义先分别选 x∈A、y∈B，再在 ℝ 中加成 x+y。本例 A=B=lowerLurothSet k，即作者第 1 页的定义在两个相同的下界集合上的实例。",
+      "dependencies": "依赖 Pointwise 作用域将 Set ℝ 的加法解释为逐元素的实数和，并依赖 digit-set 的双向成员对应。若 ℓ≥k≥2，ℓ 合规的两个加数也各自 k 合规，相同等式 x+y=z 证明和集包含关系。原文第 2 页另行定义模一同余，猜想 2.12 的 x+y=z 在 ℝ 中直接判定。 https://arxiv.org/pdf/2506.12513v2#page=2",
+      "hypotheses": "两个加数各自满足 k 阈值及其数字流和和值条件。共同的 k 在相加之前固定，属于左操作数的见证和属于右操作数的见证可以不同，也可以取同一个。所要求的表示等式是实数中的 x+y=z，因此被包含区间与和集使用同一个实数域。",
+      "nonvacuity": "常值 k 的两份和值提供每个合规和集的成员 2Mₖ。第 10 页在 k=3 的另一实例是两条常值七的流。各流首项 1/7、公比 1/42，和值 6/41，故 z=12/41 由两个同阈值成员相加得到。该实例实际使用逐位下界和实数等式验证一项和集成员。 https://arxiv.org/pdf/2506.12513v2#page=10",
+      "quantifiers": "固定 k 和候选点 z 后，z∈lowerLurothSet k + lowerLurothSet k 等价于存在实数 x 与 y，分别满足同一集合的成员条件，且 x+y=z。展开成员条件得到两条各自有 HasSum 见证的合规流，对任一待表示的 z 可以独立选择这两个加数。",
+      "scope_and_credit": "冻结 README 第 18 行第二句逐字对应 Target 第 16 行的两个操作数。闵可夫斯基和定义由 Gravgaard 与 Lee 在第 1 页给出，第 10 页猜想 2.12 使用同一个 L≥k 的两份。该页的常值七例子说明 Shulga 算法直接移植时会产生不合 k=3 下界的数字，论文同时给出了合规分解。 https://arxiv.org/pdf/2506.12513v2#page=1 https://arxiv.org/pdf/2506.12513v2#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a=b 或 a>b 时开区间为空且严格端点条件失败，因此空包含无从充当见证。在 k=2 有 Ioo 0 2⊆(0,2]，其中左端 0 不在和集而右端 2 在和集，恰可检验开区间只要求内部点。把这一同一候选开区间用于 k=3 时，内部点 1 超出和集上界 4/5。 https://arxiv.org/pdf/2506.12513v2#page=8",
+      "clause": "interval",
+      "conclusion": "若原文有正长区间 J⊆L≥k+L≥k，取 a<b 均在 J，得到 Ioo a b⊆J⊆L≥k+L≥k，经两项和集相等得 Lean 子集。反向若 Lean 有 a<b 及其子集关系，取 J=Ioo a b，长度 b−a>0，经同一集合相等得到原文的包含结论。",
+      "definitions": "Set.Ioo a b={z∈ℝ | a<z 且 z<b}，子集谓词逐点将该条件推出同阈值的和集成员条件。端点满足 a<b 时此开区间的实数长度为 b−a。原文的正长度区间可以有任意端点开闭形式，取其内有序两点即可得到一个开子区间。",
+      "dependencies": "充分必要两向依赖实数序的稠密性和区间的序凸性、Set.Ioo、子集的逐点含义及 sumset 条款的集合相等。定理 2.11 给出同一和集的 Hausdorff 维数为一。一般维数一集合可以具有空内部，例如 [0,1] 内的无理数有 Lebesgue 测度一，同时任一开区间都含有理数。故该维数等式无法单独推出此存在子集。 https://arxiv.org/pdf/2506.12513v2#page=10 https://arxiv.org/pdf/2506.12513v2#page=32",
+      "hypotheses": "固定的阈值需满足 2 ≤ k，端点作为存在见证必须满足 a<b。验证子集时假定的是候选点严格位于两端点之间。由作者的正长度区间可选 a,b 为区间内两个不同点并按序排列，区间的序凸性保证中间所有 z 留在该区间。",
+      "nonvacuity": "a<b 时 (a+b)/2 严格在两端点之间，子集至少要求这一点实际可表示。对 k=2 可令 a=0、b=2。任给其中的 z，0<z/2<1，原文的 L≥2=(0,1] 为两份 z/2 提供合规无穷展开，故全部内部点都满足分解。一个孤立成员仅检验一次点态条件，完整见证要通过区间内的全称检验。 https://arxiv.org/pdf/2506.12513v2#page=8",
+      "quantifiers": "Target 第 15 至 16 行的顺序是 ∀ k : ℕ，若 2 ≤ k，则 ∃ a b : ℝ，并对所有 z∈Set.Ioo a b 要求 z 属于和集。展开后是先为 k 选一对端点，再给每个 a<z<b 的点各自选 x,y 及两条合规数字流使 x+y=z。",
+      "scope_and_credit": "冻结 README 第 5 行全句逐字对应 Target 第 14 至 16 行的完整命题。严格正长度及在 ℝ 中的包含都来自 Gravgaard 与 Lee 的猜想 2.12。第 10 页将定理 2.11 和猜想 2.12 分列，第 32 页给出维数定理证明，支撑归功及两项结果的数学范围。 https://arxiv.org/pdf/2506.12513v2#page=10 https://arxiv.org/pdf/2506.12513v2#page=32",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首页 arXiv 标记显示 v2 为 2026 年 2 月 17 日，排印页眉另载 2 月 18 日。版本日期以首页标记为准。第 8 页的 L≥2=(0,1] 直接推出 k=2 的区间结论。该页推论 2.4 讨论 k 个加数及模一，猜想 2.12 则在任意合规 k 下要求两个加数的实数和集包含区间。 https://arxiv.org/pdf/2506.12513v2#page=1 https://arxiv.org/pdf/2506.12513v2#page=8 https://arxiv.org/pdf/2506.12513v2#page=10",
+      "clause": "source",
+      "conclusion": "第 10 页明确提出同阈值两项实数和集具有正长度区间的猜想，Target 的严格实端点及开区间包含与之双向等价。作者在同页给出定理 2.11 的维数等式，并在第 32 页证明。两条编号分别提供猜想归功与已证维数结果的归功。",
+      "definitions": "README 的书目锚点及登记的 original-conjecture locator 指向同一 arXiv:2506.12513v2 的第 2.2 节猜想 2.12 及第 1.2 节的定义页。第 1 页定义实数和，第 4 页给出无穷级数，第 5 至 6 页从 L_A 构造 L≥k。Lean 注释的作者姓氏、编号和版本共同锁定这些定义所服务的原命题。",
+      "dependencies": "归功依赖 v2 首页、编号原句、作者的提议语句及第 32 页证明，并与登记 priorCredit 的两位作者和结果对应。第 32 页明确借定理 2.9 与命题 7.2 证明维数结论。第 3 页引述 N. Shulga 的正则连分数定理 1.2，第 10 页说明直接移植算法时可违反吕罗特数字下界，因而此处的区间断言仍由猜想 2.12 提出。 https://arxiv.org/pdf/2506.12513v2#page=3 https://arxiv.org/pdf/2506.12513v2#page=10 https://arxiv.org/pdf/2506.12513v2#page=32",
+      "hypotheses": "第 4 页对数字采用不等于一的正整数约定，第 6 页对 L≥k 采用逐位字母表 {k,k+1,…}，第 8 页说明无限长度。这些定义使第 10 页猜想唯一外层前提对应 2≤k，两操作数使用同一 k。首页的两位作者及登记 authors 和 origin.proposers 的顺序一致。",
+      "nonvacuity": "第 10 页两条编号前的 “we propose a result and a conjecture” 直接支持两位作者的归功。同页给出 k=3 时 12/41 的两条常值七流，逐位满足 k≤7，各自几何和为 6/41。这实际见证了其中一个合规阈值的和集成员。由第 8 页还可完整验证 k=2 的区间特例。 https://arxiv.org/pdf/2506.12513v2#page=8 https://arxiv.org/pdf/2506.12513v2#page=10",
+      "quantifiers": "第 10 页猜想 2.12 以 “For any k ∈ ℕ ∖ {1}” 量化全部合规阈值，并为每一阈值要求和集包含某个正长度实区间。Target 第 13 行的注释定位该句，第 15 至 16 行才形式化 ∀ k 后的 ∃ a b 与逐点包含。相邻定理 2.11 在相同阈值范围量化维数等式。",
+      "scope_and_credit": "冻结 README 第 9 行逐字命中书目与定位，Target 第 13 行逐字命中文档注释。全名 Maiken Gravgaard 和 Ying Wai Lee、题名及版本来自 v2 首页，猜想作者身份来自第 10 页，第 32 页支持同一作者的相关维数定理。2026 年在此登记为所审 v2 的年份，历史首次提出日期未核定。 https://arxiv.org/pdf/2506.12513v2#page=1 https://arxiv.org/pdf/2506.12513v2#page=10 https://arxiv.org/pdf/2506.12513v2#page=32",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3b5ee269723c22be3a431a09ef5f3817cdd2965893682033bd2c061e6d1dec2f",
+  "repository": "lean4human/L4H-20261214-120157-FF3C-LowerBoundedLurothSumsetsContainIntervals",
+  "reviewer_operation": "site-review-o1UjBBxhO0Z6s_nFlXTYvLF4IBbn1p7nM_BecvAS_6s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "FF3C 冻结审核坐标为 revision 1、sourceRevision b3e3db396f7362ec20789922786ae779e098996d、targetDigest 0b93777b4947d22a18cac89ac591693082f26ea4779f3e2d9329a727e4ed3c64。冻结 README、Target、登记上下文与评审上下文各自和原冻结重试副本、相邻回读逐字节一致。Target 与登记解码后的 leanStatement 相同，其 SHA-256 等于 targetDigest。评审 URL 与登记发布路径均固定在同一个源提交。冻结 README 的题名、陈述、假设和引文与登记英文一致，双语正式题面保留同一个正长度条件。登记用途摘要只写某个实区间，正式题面和 Lean 目标都明确要求正长度。六对逐字锚点保留原 ID、文本及顺序，覆盖阈值、级数、数字取值集合、两项和、正长区间和出处。\n\n本地论文副本 arXiv:2506.12513v2 的第 2.2 节印刷及 PDF 第 10 页明载 “Conjecture 2.12. For any k ∈ ℕ ∖ {1}, L≥k + L≥k contains an interval of positive length in ℝ.” 第 4 页的正整数约定与 Lean 的 2≤k 双向对应。重索引 d(n)=Dₙ₊₁ 把前缀积和各项一一对应，几何上界保证绝对收敛，使通常的级数值与 HasSum 双向对应。每条流的逐位条件在同一 k 下等价，因而取值集合与两项实数和均相等。正长度实区间可取内部两点形成开子区间，逆向用 Ioo a b 本身，故 ∀ k≥2，∃ a<b，∀ z∈(a,b)，∃ x,y∈L≥k，x+y=z 给出两种陈述的共同含义。第 8 页的 L≥2=(0,1] 给出 k=2 的完整和集 (0,2] 边界，k=3 的可达上界 4/5 由常值流和逐项上界计算得到。 https://arxiv.org/pdf/2506.12513v2#page=4 https://arxiv.org/pdf/2506.12513v2#page=6 https://arxiv.org/pdf/2506.12513v2#page=8 https://arxiv.org/pdf/2506.12513v2#page=10\n\n首页署名、登记的 original-conjecture 引文与第 10 页的 “we propose” 语句共同支持对 Maiken Gravgaard 和 Ying Wai Lee 的归功。第 1 页支持实数闵可夫斯基和，第 3 页将正则连分数的区间定理归于 N. Shulga，第 32 页核实定理 2.11 的维数证明。第 10 页把 12/41 作为算法直接移植的边界实例，并给出两个合规的常值七展开。v2 将一般区间结论列为猜想，首页的 2026 年标记用于所审版本的登记年份。 https://arxiv.org/pdf/2506.12513v2#page=1 https://arxiv.org/pdf/2506.12513v2#page=3 https://arxiv.org/pdf/2506.12513v2#page=10 https://arxiv.org/pdf/2506.12513v2#page=32",
+  "source_digest": "a8c69c1eabef66f4018ed6148f50f76699b56d35aac111b4771553b49f234b19",
+  "target_id": "proposition"
+}

@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0b93777b4947d22a18cac89ac591693082f26ea4779f3e2d9329a727e4ed3c64",
-      "source": {
-        "revision": "b3e3db396f7362ec20789922786ae779e098996d",
-        "path": "README.md",
-        "sha256": "a8c69c1eabef66f4018ed6148f50f76699b56d35aac111b4771553b49f234b19",
-        "authors": [
-          "Maiken Gravgaard",
-          "Ying Wai Lee"
-        ],
-        "locator": "Section 2.2, Conjecture 2.12, printed and PDF page 10. See Section 1.2, pages 4–6, for the expansions and digit sets.",
-        "prior_credit": "Gravgaard and Lee posed the conjecture. Their Theorem 2.11 establishes Hausdorff dimension one for the same sumsets. The threshold two case follows directly from their definition.\nGravgaard 与 Lee 提出此猜想。该文定理 2.11 证明相同和集的豪斯多夫维数为一。阈值为二的情形直接由原文定义得到。"
-      },
       "reading": {
         "en": {
           "statement": "For every integer $k\\ge 2$, the Minkowski sum $L_{\\ge k}+L_{\\ge k}$ contains an interval of positive length in $\\mathbb{R}$.",
@@ -36,7 +23,44 @@
           "title": "数字有下界的吕罗特集合与自身的和是否包含区间",
           "value": "此猜想问，任给一个共同的数字下界，能否用两个满足该下界的吕罗特展开之和表示某个实区间内的每一点。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "k=2 时，原文第 8 页给出 L≥2=(0,1]。两个正加数各至多为一，反向对任意 0<z≤2 取 x=y=z/2，故和集恰为 (0,2]，可取 Ioo 0 2。在 k=3，每项至多为 (1/3)·(1/6)^n，和集上界为 4/5，阈值二的整段见证无法通用。零和一不满足 Lean 的阈值前提，首项使用空积，a=b 时开区间为空且违反严格见证条件。 https://arxiv.org/pdf/2506.12513v2#page=8",
+        "correspondence": {
+          "conclusion": "每个合规 k 可各自选实数 a < b。对每个满足 a < z < b 的实数 z，存在 x,y ∈ lowerLurothSet k 使 z=x+y。量词顺序允许区间随 k 变动，也允许表示随 z 变动。",
+          "correspondence": "正整数阈值与 Lean 中满足 2 ≤ k 的自然数双向对应。一基数字流与零基流通过 d(n)=dₙ₊₁ 双向换算。每个合规流的项由可求和的几何级数控制，同一实数是论文级数的极限当且仅当满足 Lean 的 HasSum 条件。逐位字母表与此和值条件给出取值集合的两向包含，实数点态集合加法保留两集相等。任何正长度实区间都含两个有序点及其中间的开区间，反向直接采用长度为 b−a 的 Ioo a b。",
+          "definitions": "第 1 页的闵可夫斯基和以 x ∈ A、y ∈ B 的实数和 x+y 定义。第 4 页的第 n+1 项对应 Lean 零基第 n 项，前置因子恰取 Finset.range n。第 5 至 6 页用逐位字母表定义 L≥k，第 8 页说明采用无穷展开。Lean 的 lowerLurothSet k 以一条满足逐位条件的数字流及其 HasSum 作为实数成员的见证。 https://arxiv.org/pdf/2506.12513v2#page=1 https://arxiv.org/pdf/2506.12513v2#page=4 https://arxiv.org/pdf/2506.12513v2#page=6 https://arxiv.org/pdf/2506.12513v2#page=8",
+          "hypotheses": "外层的唯一前提是 2 ≤ k。两条数字流各自满足每个 n 都有 2 ≤ d n 且 k ≤ d n。对合规阈值，第二个不等式经传递性推出第一个。两个操作数采用同一个 k，数字流可按待表示的实数分别选取。",
+          "reviewer": "site-review-o1UjBBxhO0Z6s_nFlXTYvLF4IBbn1p7nM_BecvAS_6s",
+          "scope": "六组逐字锚点覆盖 README 第 5、9、13 至 18 行及 Target 第 6 至 7、10 至 11、13 至 16 行。审核对象为第 10 页猜想 2.12 的全部合规阈值和同阈值两项实数和。第 3 页 Shulga 的正则连分数结果及第 10、32 页定理 2.11 提供文献背景，v2 将一般区间断言列为猜想。 https://arxiv.org/pdf/2506.12513v2#page=3 https://arxiv.org/pdf/2506.12513v2#page=10 https://arxiv.org/pdf/2506.12513v2#page=32",
+          "source_statement": "Gravgaard 与 Lee《Decomposition of real numbers into sums of Lüroth sets》，arXiv:2506.12513v2，第 2.2 节印刷及 PDF 第 10 页的原句为 “Conjecture 2.12. For any k ∈ ℕ ∖ {1}, L≥k + L≥k contains an interval of positive length in ℝ.” 第 4 页以不等于一的正整数说明该记号的约定，故阈值范围对应冻结题面的整数 k ≥ 2。 https://arxiv.org/pdf/2506.12513v2#page=4 https://arxiv.org/pdf/2506.12513v2#page=10"
+        },
+        "dependencies": "Lean 依赖 Mathlib 的自然数序、实数运算、Finset.range 的有限积、实数 HasSum、Set.Ioo 及 Pointwise 实数集合加法。数学对应依赖逐位重索引、实数中几何级数的绝对收敛、点态和的存在见证及实数区间的序凸性。论文第 32 页用定理 2.9 和命题 7.2 证明定理 2.11 的维数结论。其论证给出 Hausdorff 维数一，区间存在仍由猜想 2.12 提问。 https://arxiv.org/pdf/2506.12513v2#page=32",
+        "domains": "原文阈值和数字都是至少为二的整数。Lean 的 ℕ 还含零，以命题的阈值前提和集合的逐位条件对齐原范围。原文索引从一开始，Lean 的数字流定义在所有零基自然数上。项、和值、加数、目标点与区间端点均以 ℝ 解释。",
+        "evidence": {
+          "audit_sha256": "932502caabde25064a42edce2cdea367e03ead536814589ca1728df3217fe6cf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3b5ee269723c22be3a431a09ef5f3817cdd2965893682033bd2c061e6d1dec2f"
+        },
+        "nonvacuity": "对每个 k≥2，常值流 d(n)=k 的几何级数和为 Mₖ=(k−1)/(k(k−1)−1)>0，故取值集含 Mₖ，和集含 2Mₖ。更一般地，每条合规流的第 n 项不超过 2^(−n−1)，故确有实数和值。任意 a<b 时中点属于 Ioo a b。对 k=2 用 z/2 构造整个区间的分解，展示了区间包含的见证要求。",
+        "preparer": "site-publication-b3e3db396f7362ec20789922786ae779e098996d",
+        "reviewer": "site-review-o1UjBBxhO0Z6s_nFlXTYvLF4IBbn1p7nM_BecvAS_6s",
+        "source_sha256": "a8c69c1eabef66f4018ed6148f50f76699b56d35aac111b4771553b49f234b19",
+        "target_digest": "0b93777b4947d22a18cac89ac591693082f26ea4779f3e2d9329a727e4ed3c64"
+      },
+      "source": {
+        "authors": [
+          "Maiken Gravgaard",
+          "Ying Wai Lee"
+        ],
+        "locator": "Section 2.2, Conjecture 2.12, printed and PDF page 10. See Section 1.2, pages 4–6, for the expansions and digit sets.",
+        "path": "README.md",
+        "prior_credit": "Gravgaard and Lee posed the conjecture. Their Theorem 2.11 establishes Hausdorff dimension one for the same sumsets. The threshold two case follows directly from their definition.\nGravgaard 与 Lee 提出此猜想。该文定理 2.11 证明相同和集的豪斯多夫维数为一。阈值为二的情形直接由原文定义得到。",
+        "revision": "b3e3db396f7362ec20789922786ae779e098996d",
+        "sha256": "a8c69c1eabef66f4018ed6148f50f76699b56d35aac111b4771553b49f234b19"
+      },
+      "state": "ready",
+      "target_digest": "0b93777b4947d22a18cac89ac591693082f26ea4779f3e2d9329a727e4ed3c64"
     }
   }
 }
