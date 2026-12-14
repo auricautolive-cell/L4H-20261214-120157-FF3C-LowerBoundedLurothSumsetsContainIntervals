@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-120157-FF3C-LowerBoundedLurothSumsetsContainIntervals",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "0b93777b4947d22a18cac89ac591693082f26ea4779f3e2d9329a727e4ed3c64",
+      "source": {
+        "revision": "b3e3db396f7362ec20789922786ae779e098996d",
+        "path": "README.md",
+        "sha256": "a8c69c1eabef66f4018ed6148f50f76699b56d35aac111b4771553b49f234b19",
+        "authors": [
+          "Maiken Gravgaard",
+          "Ying Wai Lee"
+        ],
+        "locator": "Section 2.2, Conjecture 2.12, printed and PDF page 10. See Section 1.2, pages 4–6, for the expansions and digit sets.",
+        "prior_credit": "Gravgaard and Lee posed the conjecture. Their Theorem 2.11 establishes Hausdorff dimension one for the same sumsets. The threshold two case follows directly from their definition.\nGravgaard 与 Lee 提出此猜想。该文定理 2.11 证明相同和集的豪斯多夫维数为一。阈值为二的情形直接由原文定义得到。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 2$, the Minkowski sum $L_{\\ge k}+L_{\\ge k}$ contains an interval of positive length in $\\mathbb{R}$.",
+          "title": "Intervals in sums of Lüroth sets with digits bounded below",
+          "value": "The conjecture asks whether two Lüroth expansions whose digits share any prescribed lower bound can represent every point in some real interval by addition."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 2$，闵可夫斯基和 $L_{\\ge k}+L_{\\ge k}$ 都包含一个长度为正的实区间。",
+          "title": "数字有下界的吕罗特集合与自身的和是否包含区间",
+          "value": "此猜想问，任给一个共同的数字下界，能否用两个满足该下界的吕罗特展开之和表示某个实区间内的每一点。"
+        }
+      }
+    }
+  }
 }
